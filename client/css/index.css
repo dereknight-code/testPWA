@@ -13,6 +13,7 @@ body {
     position: absolute;
     top: 20px;
     left: 20px;
+    z-index: 10;
     background-color: #222;
     color: #fff;
     padding: 3px;
@@ -41,12 +42,13 @@ body {
 
 #drawPanel {
     background-color: #fff;
-    border-radius: 15px;
-    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1);
-    width: min(800px, 85%);
-    height: min(600px, 60%);
-    margin: auto;
-    resize: both;
-    overflow: auto;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    resize: none;
+    overflow: hidden;
     scrollbar-gutter: stable;
 }

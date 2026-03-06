@@ -168,10 +168,13 @@ class Draw {
     #cross(a, p, b, c) {
         if ((a[0] === b[0] && a[1] === b[1]) || (a[0] === c[0] && a[1] === c[1])) return true;
 
-        const bpx = p[0] - b[0], bpy = p[1] - b[1];
+        const bpx = p[0] - b[0]
+        if (Math.abs(bpx) > 16) return false;
+        
+        const bpy = p[1] - b[1];
+        if (Math.abs(bpy) > 16) return false;
+        
         if (bpx * bpx + bpy * bpy < 256) return true;
-
-
 
         const abx = b[0] - a[0], aby = b[1] - a[1];
         const acx = c[0] - a[0], acy = c[1] - a[1];
